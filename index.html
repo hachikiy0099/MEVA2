@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Consolas, monospace;
+    color: white;
+    overflow: hidden;
+
+    background: url("cing.jpg") center/cover no-repeat;
+}
+
+/* overlay */
+body::after {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.editor {
+    padding: 20px;
+    max-width: 90%;
+    margin: auto;
+    line-height: 1.6;
+}
+
+/* tombol */
+.start-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 15px 25px;
+    font-size: 18px;
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    border-radius: 10px;
+}
+
+/* confetti */
+.photo {
+    position: absolute;
+    border-radius: 50%;
+    top: -60px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button class="start-btn" onclick="startAll()">🎉 DIPICIK LAH CANTIKK</button>
+
+<div class="editor" id="code"></div>
+
+<audio id="music" src="hbd.mp3" preload="auto"></audio>
+
+<script>
+const lines = [
+'// 🎉 Happy Birthday 🎉',
+'',
+'"MEVAAAAA ❤️"',
+'MAAFFFFFFFFFFFF TELAT YH, SENGAJA BIAR SUPRISE JER BBUHANNYA',
+'"CMATT ULTAHHH, PANJANG UMUYY, SEHAT SELALU" 😭"',
+'"Semoga dapat ipk 4 lulus s.farm jadi dokpol dapet jodoh yang bisa mengerti meva dan baikk selalu ke meva✨"',
+'"Sehat selalu dan bahagia IYHH HAPPY BELATED BIDEYY 💖"',
+'',
+'"Enjoy your day 🎂✨"'
+];
+
+let i = 0;
+
+// START (INI KUNCI BIAR MUSIK JALAN)
+function startAll() {
+    document.querySelector(".start-btn").style.display = "none";
+
+    const music = document.getElementById("music");
+    music.volume = 0.7;
+    music.play(); // ✅ pasti jalan karena dari klik
+
+    typeEffect();
+}
+
+function typeEffect() {
+    if (i < lines.length) {
+        document.getElementById("code").innerHTML += 
+            `<div>${lines[i]}</div>`;
+        i++;
+        setTimeout(typeEffect, 300);
+    } else {
+        startPhotoConfetti();
+    }
+}
+
+// CONFETTI
+const photoURL = "mv.png";
+
+function startPhotoConfetti() {
+    for (let i = 0; i < 40; i++) {
+        let img = document.createElement("img");
+        img.src = photoURL;
+        img.classList.add("photo");
+
+        img.style.left = Math.random() * 100 + "vw";
+        img.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        img.style.width = (Math.random() * 35 + 25) + "px";
+
+        document.body.appendChild(img);
+    }
+}
+</script>
+
+</body>
+</html>
